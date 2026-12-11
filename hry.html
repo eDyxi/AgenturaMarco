@@ -208,10 +208,9 @@
   .h2{font-size:clamp(1.74rem,3.3vw,2.4rem);font-weight:800;color:var(--navy);margin:0 0 8px;
     -webkit-text-stroke:.5px #1B2438;paint-order:stroke fill}
   .sub{font-size:1.12rem;line-height:1.6;color:#fff;font-weight:700;max-width:600px;
-    -webkit-text-stroke:.75px #000;paint-order:stroke fill;text-shadow:none}
+    -webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .facts-block .sub,.gal-block .sub,.page-cta .sub,.baleni .sub,.fkblock .sub{color:#fff;font-weight:800;
-    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:1.8px #000;paint-order:stroke fill;
-    text-shadow:none}
+    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .center{text-align:center}
   .center .sub{margin:0 auto}
 
@@ -1097,7 +1096,7 @@
   /* nadpisy sekcí jako megahrady: bílé, zlatý glow, podtržení */
   .pblock .h2{font-weight:900;font-size:clamp(1.85rem,4.2vw,2.6rem);color:#fff;-webkit-text-stroke:2px #0B0F1C;paint-order:stroke fill;text-shadow:0 2px 4px rgba(14,9,36,.35),0 0 12px rgba(255,210,63,.5),0 0 26px rgba(255,210,63,.25)}
   .pblock .h2::after{content:"";display:block;width:86px;height:5px;border-radius:5px;margin:13px auto 0;background:linear-gradient(90deg,var(--gold),#FF6B7A);box-shadow:0 0 16px rgba(255,210,63,.85),0 0 34px rgba(255,107,122,.4)}
-  .pblock .sub{color:#fff;font-weight:800;font-size:1.2rem;line-height:1.66;-webkit-text-stroke:1.8px #000;paint-order:stroke fill;text-shadow:none}
+  .pblock .sub{color:#fff;font-weight:800;font-size:1.2rem;line-height:1.66;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   /* dropdown SLUŽBY: 12 px mezera pod bílou bublinou, neviditelný most přes mezeru, zavření se zpožděním 200 ms */
   .navdrop-menu{top:calc(100% + 30px);pointer-events:auto;transition:opacity .22s ease .2s,transform .22s ease .2s,visibility 0s linear .42s}
   .navdrop-menu::before{content:"";position:absolute;left:-16px;right:-16px;bottom:100%;height:36px}
@@ -1214,12 +1213,55 @@
   .pgrid .fcard:nth-child(2)::after{animation-delay:-1.5s}.pgrid .fcard:nth-child(3)::after{animation-delay:-3s}.pgrid .fcard:nth-child(4)::after{animation-delay:-4.5s}
 
 </style>
-<link rel="stylesheet" href="assets/css/finale.css?v=20261024a">
+<link rel="stylesheet" href="assets/css/finale.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/pmodal.css?v=20261025c">
 <style>/* pulz cenovky nad filtrem (výkon GPU) */.pchip-pulse{display:flex;animation:boomPulse 2.1s ease-in-out infinite}.pchip-pulse>.pchip-wrap>.pchip{animation:none}@keyframes boomPulse{0%,100%{transform:none}50%{transform:rotate(1deg) scale(1.05)}}@media(prefers-reduced-motion:reduce){.pchip-pulse{animation:none}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Hry a soutěže","serviceType":"Animační program","description":"Stolní hry s obsluhou, olympijské hry, gladiátorský souboj, lukostřelba i šipky. Soutěže pro děti i dospělé, venku i v hale.","url":"https://www.agenturamarco.cz/hry","image":"https://www.agenturamarco.cz/assets/hry/olympijske-hry.webp","provider":{"@type":"LocalBusiness","@id":"https://www.agenturamarco.cz/#business","name":"Agentura Marco","url":"https://www.agenturamarco.cz/","email":"agenturamarco@seznam.cz","address":{"@type":"PostalAddress","addressLocality":"Ostrava","addressCountry":"CZ"}},"areaServed":{"@type":"Country","name":"Česko"},"offers":[{"@type":"Offer","price":"9000","priceCurrency":"CZK","description":"4 hry s obsluhou","availability":"https://schema.org/InStock","name":"Stolní hry"},{"@type":"Offer","price":"6000","priceCurrency":"CZK","description":"program","availability":"https://schema.org/InStock","name":"Olympijské hry"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Agentura Marco","item":"https://www.agenturamarco.cz/"},{"@type":"ListItem","position":2,"name":"Hry a soutěže","item":"https://www.agenturamarco.cz/hry"}]}]}</script>
+<style>
+.pg-head .pg-note{display:block;max-width:640px;margin:12px auto 0;font:700 1.02rem/1.55 'Nunito',sans-serif;-webkit-text-stroke:0;color:#fff;
+  text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
+.pg-head .pg-note b{color:#FFD23F;font-weight:800;padding:1px 9px;border-radius:9px;background:rgba(58,38,114,.72);box-shadow:0 0 0 1.5px rgba(255,255,255,.55);text-shadow:none}
+/* výběr her: 3D karta */
+.hp{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;background:rgba(14,9,36,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.hp.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+.hp-stage{perspective:1200px;width:min(860px,100%)}
+.hp-card{position:relative;border-radius:30px;padding:30px 30px 26px;color:#fff;transform-style:preserve-3d;transform:translateY(16px) scale(.96);opacity:0;
+  transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s ease;max-height:calc(100vh - 40px);overflow:auto;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(255,210,63,.18),transparent 55%),linear-gradient(155deg,#5B3FA6 0%,#3A2672 60%,#251852 100%);
+  box-shadow:0 0 0 2px rgba(255,210,63,.85),0 0 0 6px rgba(255,255,255,.18),0 0 40px rgba(255,210,63,.35),0 30px 80px rgba(8,6,30,.6)}
+.hp.on .hp-card{transform:none;opacity:1}
+.hp-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+.hp-glare i{position:absolute;width:60%;aspect-ratio:1;left:20%;top:-20%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);will-change:transform}
+.hp-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;background:#FFD23F;color:#1E2A44;font:900 1.6rem/1 'Baloo 2';box-shadow:0 0 0 3px #fff}
+.hp-badge{display:inline-block;font:900 .72rem/1 'Baloo 2';letter-spacing:.14em;padding:8px 14px;border-radius:99px;background:#FFD23F;color:#1E2A44;box-shadow:0 0 0 2px #fff}
+.hp h3{margin:12px 0 4px;font:900 clamp(1.5rem,3vw,2rem)/1.1 'Baloo 2';text-shadow:0 0 16px rgba(255,210,63,.5)}
+.hp-lead{margin:0;font-weight:700;color:rgba(255,255,255,.88)}
+.hp-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 14px}
+.hp-price{font:900 1.6rem/1 'Baloo 2';color:#FFD23F}.hp-price span{font-size:.9rem;color:rgba(255,255,255,.8);margin-left:6px}
+.hp-count{font:900 1rem/1 'Baloo 2';padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hp-count.full{background:#43C463;color:#0E2A16;box-shadow:0 0 0 2px #fff}
+.hp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hp-g{position:relative;border:0;padding:0;cursor:pointer;border-radius:18px;overflow:hidden;background:#fff;text-align:left;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35),0 8px 18px rgba(8,6,30,.35);transition:transform .2s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.hp-g img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hp-g b{display:block;padding:8px 10px 9px;font:800 .9rem/1.15 'Baloo 2';color:#2B1E52;background:#fff}
+.hp-g::after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font:900 1rem/1 'Baloo 2';background:#43C463;color:#fff;box-shadow:0 0 0 2px #fff;opacity:0;transform:scale(.4);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.hp-g:hover{transform:translateY(-4px)}
+.hp-g.sel{box-shadow:0 0 0 4px #FFD23F,0 0 22px rgba(255,210,63,.55)}
+.hp-g.sel::after{opacity:1;transform:none}
+.hp-grid.full .hp-g:not(.sel){opacity:.45}
+.hp-g:focus-visible,.hp-x:focus-visible,.hp-go:focus-visible{outline:3px solid #38B6FF;outline-offset:3px}
+.hp-go{display:block;width:100%;margin-top:18px;border:0;cursor:pointer;border-radius:60px;padding:16px 22px;font:900 1.1rem/1 'Baloo 2';color:#1E2A44;
+  background:linear-gradient(180deg,#FFE27A,#F2B52C);box-shadow:0 0 0 2.5px #fff,0 12px 26px rgba(242,181,44,.4);transition:transform .2s ease,opacity .2s}
+.hp-go:hover{transform:translateY(-2px)}.hp-go[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.hp-note{margin:10px 0 0;text-align:center;font-size:.86rem;font-weight:700;color:rgba(255,255,255,.75)}
+@media(max-width:700px){.hp-card{padding:24px 16px 20px}.hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.hp,.hp-card,.hp-g,.hp-g::after,.hp-go{transition:none}}
+</style>
 </head>
 <body>
 <div id="pbg" aria-hidden="true"></div>
@@ -1291,7 +1333,7 @@
   <div class="fcard" data-kk-item="hrad-sipky-suchy-zip" data-pm data-kk-name="Šipky na suchý zip" data-kk-img="assets/hrady/hrad-sipky-suchy-zip.webp"><img class="fimg" loading="lazy" decoding="async" width="1040" height="780" src="assets/hrady/hrad-sipky-suchy-zip.webp" alt="Obří terč se šipkami na suchý zip" srcset="assets/hrady/hrad-sipky-suchy-zip-sm.webp 440w, assets/hrady/hrad-sipky-suchy-zip.webp 1040w" sizes="(max-width:700px) 90vw, (max-width:960px) 45vw, 360px" style="object-fit:cover;padding:0"><div class="fmeta"><span class="ftag">Pro všechny</span><h3>Šipky na suchý zip</h3><p>Obří terč se šipkami na suchý zip — hit firemních akcí.</p><div class="fprice"><b>3 500 Kč</b><span>/ akce</span></div><div data-kk-slot></div></div></div>
   <div class="fcard" data-kk-item="hrad-fotbalova-arena" data-pm data-kk-name="Fotbalová aréna" data-kk-img="assets/hrady/hrad-fotbalova-arena.webp"><img class="fimg" loading="lazy" decoding="async" width="1040" height="780" src="assets/hrady/hrad-fotbalova-arena.webp" alt="Nafukovací fotbalová aréna" srcset="assets/hrady/hrad-fotbalova-arena-sm.webp 440w, assets/hrady/hrad-fotbalova-arena.webp 1040w" sizes="(max-width:700px) 90vw, (max-width:960px) 45vw, 360px" style="object-fit:cover;padding:0"><div class="fmeta"><span class="ftag">Turnaje</span><h3>Fotbalová aréna</h3><p>Nafukovací hřiště s mantinely na malé fotbalové turnaje.</p><div class="fprice"><b>6 500 Kč</b><span>/ akce</span></div><div data-kk-slot></div></div></div>
     </div>
-    <h3 class="pg-head">Stolní hry do altánu<span>Vyberte 4 z 8 · 9 000 Kč vč. obsluhy</span></h3>
+    <h3 class="pg-head">Stolní hry do altánu<span class="pg-note">Každou hru si můžete objednat i samostatně. <b>Výhodnější je balíček 4 her za 9 000 Kč</b> včetně altánu a obsluhy.</span></h3>
     <div class="pgrid pgrid--4">
       <div class="fcard faction" data-kk-item="hra-katapult" data-pm data-kk-name="Katapult" data-kk-img="assets/hry/hra-katapult-sm.webp"><img class="fimg" loading="lazy" decoding="async" width="600" height="600" src="assets/hry/hra-katapult.webp" alt="Dřevěný katapult s žabkou" srcset="assets/hry/hra-katapult-sm.webp 320w, assets/hry/hra-katapult.webp 600w" sizes="(max-width:700px) 82vw, (max-width:960px) 45vw, 270px"><div class="fmeta"><span class="ftag">Stolní hra</span><h3>Katapult</h3><p>Úderem paličky vystřelíte žabku do terče. Kdo ji trefí nejvíckrát, vyhrává.</p><div class="fprice"><b>4 hry z 8</b><span>/ 9 000 Kč vč. obsluhy</span></div><div data-kk-slot></div></div></div>
       <div class="fcard faction" data-kk-item="hra-padaci-koliky" data-pm data-kk-name="Padací kolíky" data-kk-img="assets/hry/hra-padaci-koliky-sm.webp"><img class="fimg" loading="lazy" decoding="async" width="600" height="600" src="assets/hry/hra-padaci-koliky.webp" alt="Stojan s padacími kolíky a počítadlem" srcset="assets/hry/hra-padaci-koliky-sm.webp 320w, assets/hry/hra-padaci-koliky.webp 600w" sizes="(max-width:700px) 82vw, (max-width:960px) 45vw, 270px"><div class="fmeta"><span class="ftag">Stolní hra</span><h3>Padací kolíky</h3><p>Kolíky padají v náhodném pořadí. Chytněte jich co nejvíc, než dopadnou.</p><div class="fprice"><b>4 hry z 8</b><span>/ 9 000 Kč vč. obsluhy</span></div><div data-kk-slot></div></div></div>
@@ -1507,6 +1549,48 @@
 })();
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fx.js?v=20261211b" defer></script>
+<script src="assets/js/fx.js?v=20261211c" defer></script>
+<script>
+/* Hry: balíček stolních her – klik na kartu „Stolní hry v altánu“ (i na její tlačítko) otevře 3D kartu, kde se vybírají 4 hry z 8 */
+(function(){
+  var card=document.querySelector('.fcard[data-kk-item="hry-stolni"]'); if(!card) return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var games=[].map.call(document.querySelectorAll('.pgrid--4 .fcard'),function(c){return {id:c.getAttribute('data-kk-item'),name:c.getAttribute('data-kk-name'),img:c.getAttribute('data-kk-img')};});
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var hp=document.createElement('div'); hp.className='hp'; hp.setAttribute('role','dialog'); hp.setAttribute('aria-modal','true'); hp.setAttribute('aria-labelledby','hpT'); hp.setAttribute('data-lenis-prevent','');
+  hp.innerHTML='<div class="hp-stage"><div class="hp-card"><div class="hp-glare"><i></i></div><button class="hp-x" type="button" aria-label="Zavřít">×</button>'+
+    '<span class="hp-badge">BALÍČEK</span><h3 id="hpT">Stolní hry v altánu</h3><p class="hp-lead">Vyberte 4 hry z 8. Altán 6×3 m postavíme, hry připravíme a celou dobu je obsluhujeme.</p>'+
+    '<div class="hp-row"><div class="hp-price">9 000 Kč<span>vč. altánu a obsluhy</span></div><div class="hp-count" aria-live="polite">0 / 4 vybráno</div></div>'+
+    '<div class="hp-grid">'+games.map(function(g){return '<button class="hp-g" type="button" aria-pressed="false" data-id="'+esc(g.id)+'"><img src="'+esc(g.img)+'" alt="" loading="lazy" decoding="async"><b>'+esc(g.name)+'</b></button>';}).join('')+'</div>'+
+    '<button class="hp-go" type="button" disabled>Vyberte ještě 4 hry</button><p class="hp-note">Jednotlivé hry jdou objednat i samostatně níž na stránce.</p></div></div>';
+  document.body.appendChild(hp);
+  var c=hp.querySelector('.hp-card'), grid=hp.querySelector('.hp-grid'), cnt=hp.querySelector('.hp-count'), go=hp.querySelector('.hp-go'), gl=hp.querySelector('.hp-glare i'), last=null;
+  function sel(){return [].slice.call(grid.querySelectorAll('.hp-g.sel'));}
+  function upd(){var n=sel().length; cnt.textContent=n+' / 4 vybráno'; cnt.classList.toggle('full',n===4); grid.classList.toggle('full',n===4);
+    go.disabled=n!==4; go.textContent=n===4?'＋ Přidat balíček do poptávky':'Vyberte ještě '+(4-n)+(4-n===1?' hru':' hry');}
+  grid.addEventListener('click',function(e){var b=e.target.closest('.hp-g'); if(!b) return; var on=b.classList.contains('sel');
+    if(!on&&sel().length>=4) return; b.classList.toggle('sel',!on); b.setAttribute('aria-pressed',!on?'true':'false'); upd();});
+  function open(){last=document.activeElement; hp.classList.add('on'); document.body.style.overflow='hidden'; upd(); hp.querySelector('.hp-x').focus({preventScroll:true});}
+  function close(){hp.classList.remove('on'); document.body.style.overflow=''; c.style.transform=''; if(last&&last.focus) last.focus({preventScroll:true});}
+  hp.querySelector('.hp-x').addEventListener('click',close);
+  hp.addEventListener('click',function(e){if(e.target===hp||e.target.classList.contains('hp-stage')) close();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&hp.classList.contains('on')) close();});
+  go.addEventListener('click',function(){
+    var names=sel().map(function(b){return b.querySelector('b').textContent;}); if(names.length!==4||!window.AMCart) return;
+    AMCart.remove('hry-stolni'); AMCart.add('hry-stolni',{name:'Stolní hry v altánu: '+names.join(', '),img:card.getAttribute('data-kk-img'),price:'9 000 Kč'});
+    close(); if(AMCart.open) AMCart.open();
+  });
+  /* klik na kartu nebo její tlačítko → výběr (capture: dřív než detail karty a přímé přidání) */
+  document.addEventListener('click',function(e){ if(!card.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); open(); },true);
+  card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); open(); } },true);
+  /* jemný 3D náklon za kurzorem */
+  if(FINE&&!RM){ var tx=0,ty=0,cx=0,cy=0,raf=0;
+    function step(){cx+=(tx-cx)*.14; cy+=(ty-cy)*.14; c.style.transform='rotateX('+cy.toFixed(2)+'deg) rotateY('+cx.toFixed(2)+'deg)'; gl.style.transform='translate('+(cx*14)+'px,'+(-cy*14)+'px)';
+      raf=(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)?requestAnimationFrame(step):0;}
+    hp.addEventListener('pointermove',function(e){ if(!hp.classList.contains('on')) return; var r=c.getBoundingClientRect();
+      tx=((e.clientX-r.left)/r.width-.5)*7; ty=-((e.clientY-r.top)/r.height-.5)*6; if(!raf) raf=requestAnimationFrame(step);});
+    hp.addEventListener('pointerleave',function(){tx=ty=0; if(!raf) raf=requestAnimationFrame(step);}); }
+})();
+</script>
 </body>
 </html>

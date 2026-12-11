@@ -208,10 +208,9 @@
   .h2{font-size:clamp(1.74rem,3.3vw,2.4rem);font-weight:800;color:var(--navy);margin:0 0 14px;
     -webkit-text-stroke:.5px #1B2438;paint-order:stroke fill}
   .sub{font-size:1.12rem;line-height:1.6;color:#fff;font-weight:700;max-width:600px;
-    -webkit-text-stroke:.75px #000;paint-order:stroke fill;text-shadow:none}
+    -webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .facts-block .sub,.gal-block .sub,.page-cta .sub,.baleni .sub,.fleet .sub,.bsell-block .sub{color:#fff;font-weight:800;
-    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:1.8px #000;paint-order:stroke fill;
-    text-shadow:none}
+    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .center{text-align:center}
   .center .sub{margin:0 auto}
 
@@ -1271,9 +1270,9 @@
   }
 
 </style>
-<link rel="stylesheet" href="assets/css/finale.css?v=20261024a">
+<link rel="stylesheet" href="assets/css/finale.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/pmodal.css?v=20261025c">
 <style>/* pulz cenovky nad filtrem (výkon GPU) */.pchip-pulse{display:flex;animation:boomPulse 2.1s ease-in-out infinite}.pchip-pulse>.pchip-wrap>.pchip{animation:none}@keyframes boomPulse{0%,100%{transform:none}50%{transform:rotate(1deg) scale(1.05)}}@media(prefers-reduced-motion:reduce){.pchip-pulse{animation:none}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Ozvučení, světla a DJ","serviceType":"Ozvučení akcí","description":"Ozvučení akcí, DJ, moderátor a světelná show. Svatby, obecní dny i firemní akce. Od 1 000 Kč za hodinu.","url":"https://www.agenturamarco.cz/ozvuceni","image":"https://www.agenturamarco.cz/assets/ozvuceni/oz-dj-moderator.webp","provider":{"@type":"LocalBusiness","@id":"https://www.agenturamarco.cz/#business","name":"Agentura Marco","url":"https://www.agenturamarco.cz/","email":"agenturamarco@seznam.cz","address":{"@type":"PostalAddress","addressLocality":"Ostrava","addressCountry":"CZ"}},"areaServed":{"@type":"Country","name":"Česko"},"offers":[{"@type":"AggregateOffer","lowPrice":"1000","highPrice":"20000","priceCurrency":"CZK","description":"podle rozsahu"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Agentura Marco","item":"https://www.agenturamarco.cz/"},{"@type":"ListItem","position":2,"name":"Ozvučení, světla a DJ","item":"https://www.agenturamarco.cz/ozvuceni"}]}]}</script>
@@ -1519,7 +1518,7 @@
 })();
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fx.js?v=20261211b" defer></script>
+<script src="assets/js/fx.js?v=20261211c" defer></script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;document.querySelectorAll('.djc').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*12).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');});c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});})();</script>
 </body>
 </html>

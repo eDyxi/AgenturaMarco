@@ -156,3 +156,6 @@ html.dino .dino-intro.hold{animation:none}
   .dino-intro .di-roar b{font-size:1.05rem}
   .dino-intro .di-hint{right:50%;translate:50% 0;bottom:auto;top:18px;white-space:nowrap}
 }
+/* 2026-12-11: ROAR v pravém horním rohu karty – nepřekrývá tlamu T-Rexe na fotce */
+.dino-intro .di-roar{top:-30px;right:-38px}
+@media(max-width:700px){.dino-intro .di-roar{top:-24px;right:-14px}}

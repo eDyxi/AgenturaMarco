@@ -208,10 +208,9 @@
   .h2{font-size:clamp(1.74rem,3.3vw,2.4rem);font-weight:800;color:var(--navy);margin:0 0 8px;
     -webkit-text-stroke:.5px #1B2438;paint-order:stroke fill}
   .sub{font-size:1.12rem;line-height:1.6;color:#fff;font-weight:700;max-width:600px;
-    -webkit-text-stroke:.75px #000;paint-order:stroke fill;text-shadow:none}
+    -webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .facts-block .sub,.gal-block .sub,.page-cta .sub,.baleni .sub,.fkblock .sub{color:#fff;font-weight:800;
-    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:1.8px #000;paint-order:stroke fill;
-    text-shadow:none}
+    font-size:1.2rem;line-height:1.66;-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(43,28,96,.75),0 0 3px rgba(43,28,96,.8),0 2px 14px rgba(43,28,96,.42)}
   .center{text-align:center}
   .center .sub{margin:0 auto}
 
@@ -1145,11 +1144,41 @@
   .wv-drop+section.block,.wv-drop+section{padding-top:38px!important}
   @media(max-width:700px){section.block.baleni{padding:18px 0 24px}.baleni-frame{max-width:52%;margin-top:16px}.baleni .h2{font-size:1.35rem}}
 </style>
-<link rel="stylesheet" href="assets/css/finale.css?v=20261024a">
+<link rel="stylesheet" href="assets/css/finale.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211c">
 <style>/* pulz cenovky nad filtrem (výkon GPU) */.pchip-pulse{display:flex;animation:boomPulse 2.1s ease-in-out infinite}.pchip-pulse>.pchip-wrap>.pchip{animation:none}@keyframes boomPulse{0%,100%{transform:none}50%{transform:rotate(1deg) scale(1.05)}}@media(prefers-reduced-motion:reduce){.pchip-pulse{animation:none}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Airbrush malování pro děti","serviceType":"Airbrush malování","description":"Barevné airbrush obrázky na ruku pro děti i rodiče — bez jehel, šetrné barvy, vydrží 3–5 dní. 1 000 Kč za hodinu.","url":"https://www.agenturamarco.cz/airbrush-malovani","image":"https://www.agenturamarco.cz/assets/tetovani/tt-01.webp","provider":{"@type":"LocalBusiness","@id":"https://www.agenturamarco.cz/#business","name":"Agentura Marco","url":"https://www.agenturamarco.cz/","email":"agenturamarco@seznam.cz","address":{"@type":"PostalAddress","addressLocality":"Ostrava","addressCountry":"CZ"}},"areaServed":{"@type":"Country","name":"Česko"},"offers":[{"@type":"Offer","price":"1000","priceCurrency":"CZK","description":"za hodinu","availability":"https://schema.org/InStock"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Agentura Marco","item":"https://www.agenturamarco.cz/"},{"@type":"ListItem","position":2,"name":"Airbrush malování pro děti","item":"https://www.agenturamarco.cz/airbrush-malovani"}]}]}</script>
+<style>
+/* 2026-12-11: velká karta ve stylu skleněných balíčků DJ – tenký světlý lem + barevná záře, skleněný panel s textem,
+   ikonka u štítku, fajfky v kolečku, jemný 3D náklon za kurzorem, klik na kartu otevře detail */
+.fkpack{border:0;border-radius:34px;background:linear-gradient(155deg,#5E45A8 0%,#3B2875 55%,#2A1B58 100%);cursor:pointer;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 0 7px rgba(var(--accs),.5),0 0 34px rgba(var(--accs),.26),0 30px 70px rgba(20,12,52,.42)}
+.fkpack::after{inset:-7px;border-radius:41px;padding:7px}
+.fkpack.in{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .34s ease}
+.fkpack.in:hover{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.fkpack.in.tilting{transition:opacity .5s ease,box-shadow .34s ease}
+.fkshots{border-right:0}
+.fkbody{margin:14px 14px 14px 0;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),inset 0 1px 0 rgba(255,255,255,.4)}
+.fkbody::after{content:"Detail ↗";position:absolute;top:18px;right:18px;font:800 .74rem/1 'Baloo 2',sans-serif;letter-spacing:.06em;color:#fff;
+  padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);opacity:.85;transition:opacity .2s,transform .2s}
+.fkpack:hover .fkbody::after{opacity:1;transform:translate(2px,-2px)}
+.fktag{display:inline-flex;align-items:center;gap:8px}
+.fktag::before{content:"✦";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:.8rem;letter-spacing:0;
+  background:linear-gradient(140deg,#FFE27A,#F2B52C);color:#3A2600;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.fkpack h3{-webkit-text-stroke:0;text-shadow:0 2px 10px rgba(12,7,34,.55),0 0 18px rgba(var(--accs),.4)}
+.fkprice{border:0;margin-top:18px;padding:14px 16px;border-radius:18px;background:rgba(12,7,34,.28);box-shadow:inset 0 0 0 1.5px rgba(var(--accs),.45)}
+.fkprice b{-webkit-text-stroke:0}
+.fkpack li{padding-left:30px}
+.fkpack li::before{content:"✓";top:-.05em;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 .72rem/1 'Baloo 2',sans-serif;
+  color:#2A1E52;background:rgb(var(--accs));text-shadow:none;box-shadow:0 0 10px rgba(var(--accs),.6)}
+.fkpack.in:hover{box-shadow:0 0 0 2px rgba(255,255,255,.45),0 0 0 7px rgba(var(--accs),.7),0 0 44px rgba(var(--accs),.4),0 34px 74px rgba(20,12,52,.46)}
+@media(min-width:901px){.fkshots{align-self:stretch}.fkrail,.fkrail figure{height:100%}.fkrail img{max-height:none;height:100%;min-height:440px}}
+@media(max-width:900px){.fkbody{margin:0 12px 12px}.fkbody::after{top:14px;right:14px}}
+@media(prefers-reduced-motion:reduce){.fkpack.in,.fkpack.in:hover{transform:none}.fkbody::after{transition:none}}
+</style>
+<link rel="stylesheet" href="assets/css/pmodal.css?v=20261025c">
 </head>
 <body>
 <div id="pbg" aria-hidden="true"></div>
@@ -1212,7 +1241,7 @@
       <h2 class="h2">Airbrush malování se vším všudy</h2>
       <p class="sub">Jedna hodina, ve které je všechno — airbrush, šetrné barvy, stovky dětských šablon i usměvavá obsluha. Nic se nedoplácí.</p>
     </div>
-    <article class="fkpack" id="fkPack" data-kk-item="umele-tetovani" data-kk-name="Airbrush malování — balíček" data-kk-img="assets/tetovani/tt-01.webp">
+    <article class="fkpack" id="fkPack" data-pm data-pm-neon="240,200,107" data-kk-item="umele-tetovani" data-kk-name="Airbrush malování — balíček" data-kk-img="assets/tetovani/tt-01.webp">
       <div class="fkshots">
         <div class="fkrail" id="fkRail">
           <figure><img loading="lazy" decoding="async" width="1040" height="700" src="assets/tetovani/tt-01.webp" alt="Airbrush obrázek na paži" srcset="assets/tetovani/tt-01-sm.webp 440w, assets/tetovani/tt-01.webp 1040w" sizes="(max-width:900px) 94vw, 46vw"></figure>
@@ -1466,6 +1495,7 @@
 })();
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fx.js?v=20261211b" defer></script>
+<script src="assets/js/pmodal.js?v=20261125a" defer></script>
+<script src="assets/js/fx.js?v=20261211c" defer></script>
 </body>
 </html>
