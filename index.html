@@ -611,6 +611,13 @@
   #sluzby .sv-bg .wv-glow i{filter:blur(40px)}
   #sluzby .sv-bg .wv-glow i:nth-child(1){width:52vw;height:52vw;max-width:680px;max-height:680px;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,255,255,.7) 32%,rgba(255,255,255,0) 68%)}
   #sluzby .sv-bg .wv-glow i:nth-child(2){background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,250,232,.6) 36%,rgba(255,250,232,0) 68%)}
+  /* 2026-12-11: vlna „vepředu“ – horní lem světla + spodní stín sledují tvar vlny (maska), světlo teplé zlaté místo bílého, výraznější stín */
+  #sluzby .sv-drop{filter:drop-shadow(0 24px 22px rgba(120,62,0,.26)) drop-shadow(0 6px 6px rgba(27,30,68,.14))}
+  #sluzby .sv-bg::before,#sluzby .sv-bg::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+  #sluzby .sv-bg::before{top:0;height:110px;background:linear-gradient(180deg,rgba(255,246,214,.55),rgba(255,246,214,0))}
+  #sluzby .sv-bg::after{bottom:0;height:130px;background:linear-gradient(0deg,rgba(176,92,8,.34),rgba(176,92,8,0))}
+  #sluzby .sv-bg .wv-glow i:nth-child(1){background:radial-gradient(circle,rgba(255,228,150,.7) 0%,rgba(255,214,110,.35) 40%,rgba(255,214,110,0) 68%)}
+  #sluzby .sv-bg .wv-glow i:nth-child(2){background:radial-gradient(circle,rgba(214,120,16,.32) 0%,rgba(214,120,16,.14) 40%,rgba(214,120,16,0) 68%)}
   /* ikony zase na středu, panák vpravo mimo osu (≥1240 px); pod tím panák pod ikonami */
   @media(min-width:1100px){#sluzby .sv-layout{display:block}}
   @media(min-width:1240px){
@@ -641,7 +648,7 @@
 <link rel="stylesheet" href="assets/css/intro.css?v=4">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
 <link rel="stylesheet" href="assets/css/pmodal.css?v=20261025c">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261026c">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211b">
 <script>(function(){try{if(!sessionStorage.getItem("am-dino")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("dino")}catch(e){}})()</script>
 </head>
 <body data-fx="scroll">
@@ -1217,7 +1224,7 @@
   else window.addEventListener('load', launchBalloons);
 })();
 </script>
-<script src="assets/js/kosik.js?v=20261125b" defer></script>
+<script src="assets/js/kosik.js?v=20261211b" defer></script>
 <script src="assets/js/poptavka.js?v=20261125a" defer></script>
 <script src="assets/js/pmodal.js?v=20261125a" defer></script>
 
@@ -1265,6 +1272,6 @@
 })();
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fx.js?v=20261211a" defer></script>
+<script src="assets/js/fx.js?v=20261211b" defer></script>
 </body>
 </html>

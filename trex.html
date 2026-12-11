@@ -1135,7 +1135,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/finale.css?v=20261024a">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261026c">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211b">
 <style>
 /* ===== trex.html – „Jurský bestseller“: noční džungle, comic h1, stopy podle scrollu ===== */
 .trex-page{position:relative}
@@ -1155,8 +1155,8 @@
 .tx-leaves.l3{--lc:#2F7D5A;opacity:.55}.tx-leaves.l2{--lc:#235F44;opacity:.85}.tx-leaves.l1{--lc:#164A35}
 /* --x/--y = základna listu (u okraje), --r = směr dovnitř */
 .l3 .tl{--x:-3%;--y:3%}.l3 .tr{--x:103%;--y:6%}.l3 .ml{--x:-3%;--y:50%;--w:clamp(260px,30vw,480px)}.l3 .mr{--x:103%;--y:58%;--w:clamp(260px,30vw,480px)}
-.l2 .bl{--x:-3%;--y:97%}.l2 .br{--x:103%;--y:98%}.l2 .tl2{--x:-3%;--y:22%;--w:clamp(240px,26vw,420px)}.l2 .tr2{--x:103%;--y:26%;--w:clamp(240px,26vw,420px)}
-.l1 .bl{--x:-1%;--y:104%}.l1 .br{--x:101%;--y:104%}.l1 .tl{--x:-1%;--y:-3%}.l1 .mr2{--x:103%;--y:78%;--w:clamp(260px,28vw,460px)}
+.l2 .bl{--x:-3%;--y:74%}.l2 .br{--x:103%;--y:70%}.l2 .tl2{--x:-3%;--y:22%;--w:clamp(240px,26vw,420px)}.l2 .tr2{--x:103%;--y:26%;--w:clamp(240px,26vw,420px)}
+.l1 .bl{--x:-3%;--y:82%}.l1 .br{--x:103%;--y:86%}.l1 .tl{--x:-1%;--y:-3%}.l1 .mr2{--x:103%;--y:78%;--w:clamp(260px,28vw,460px)}
 @media(max-width:700px){.tx-leaves .lf{--w:clamp(170px,48vw,240px)}.tx-leaves .ml,.tx-leaves .mr,.tx-leaves .tl2,.tx-leaves .tr2,.tx-leaves .mr2{display:none}}
 /* listy: mírné pomalé plácání */
 .tx-leaves .lf{animation:lfSway 7s ease-in-out infinite alternate}
@@ -1190,6 +1190,15 @@
 .tx-roarbtn{border:0;cursor:pointer;border-radius:50%;width:66px;height:66px;font:900 .95rem/1 'Baloo 2',sans-serif;letter-spacing:.04em;color:#fff;
   background:radial-gradient(circle at 35% 30%,#6E4DB0,#2A1858);box-shadow:0 0 0 3px #FFD23F,0 0 18px rgba(255,210,63,.45);transition:transform .18s ease}
 .tx-roarbtn:hover{transform:scale(1.08) rotate(-6deg)}
+/* ROAR + BOOM: bílý outline a mírné dýchání (vlastnost scale → nepřebije hover transform) */
+.tx-roarbtn{box-shadow:0 0 0 3px #FFD23F,0 0 0 6px #fff,0 0 18px rgba(255,210,63,.45);animation:txBreath 2.8s ease-in-out infinite}
+.tx-boom{clip-path:none;background:none;border:0;isolation:isolate;animation:txBreath 3.2s ease-in-out -.8s infinite;
+  filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)}
+.tx-boom::before,.tx-boom::after{content:"";position:absolute;z-index:-1;clip-path:polygon(50% 0,61% 22%,85% 8%,78% 34%,100% 42%,80% 58%,94% 84%,66% 74%,54% 100%,42% 76%,14% 92%,22% 62%,0 50%,22% 38%,10% 12%,38% 22%)}
+.tx-boom::before{inset:0;background:#1E2A44}
+.tx-boom::after{inset:4px;background:#9BE15D}
+@keyframes txBreath{0%,100%{scale:1}50%{scale:1.06}}
+@media(prefers-reduced-motion:reduce){.tx-roarbtn,.tx-boom{animation:none}}
 .tx-btn:focus-visible,.tx-roarbtn:focus-visible,.tx-cta .btn:focus-visible{outline:3px solid #38B6FF;outline-offset:4px}
 .tx-slot{max-width:280px}
 .tx-fig{position:relative;align-self:stretch;min-height:360px}
@@ -1319,8 +1328,8 @@
   <div class="tx-stars" aria-hidden="true"></div>
   <div class="tx-band wv" aria-hidden="true"><div class="wv-glow"><i></i><i></i></div></div>
   <div class="tx-leaves l3" aria-hidden="true"><svg class="lf tl" style="--r:28deg"><use href="#lf-fr"/></svg><svg class="lf tr" style="--r:152deg"><use href="#lf-fr"/></svg><svg class="lf ml" style="--r:-8deg"><use href="#lf-ba"/></svg><svg class="lf mr" style="--r:188deg"><use href="#lf-ba"/></svg></div>
-  <div class="tx-leaves l2" aria-hidden="true"><svg class="lf bl" style="--r:-38deg"><use href="#lf-fr"/></svg><svg class="lf br" style="--r:218deg"><use href="#lf-fr"/></svg><svg class="lf tl2" style="--r:38deg"><use href="#lf-ba"/></svg><svg class="lf tr2" style="--r:142deg"><use href="#lf-ba"/></svg></div>
-  <div class="tx-leaves l1" aria-hidden="true"><svg class="lf bl" style="--r:-52deg"><use href="#lf-ba"/></svg><svg class="lf br" style="--r:232deg"><use href="#lf-ba"/></svg><svg class="lf tl" style="--r:58deg"><use href="#lf-fr"/></svg><svg class="lf mr2" style="--r:196deg"><use href="#lf-fr"/></svg></div>
+  <div class="tx-leaves l2" aria-hidden="true"><svg class="lf bl" style="--r:-18deg"><use href="#lf-fr"/></svg><svg class="lf br" style="--r:198deg"><use href="#lf-fr"/></svg><svg class="lf tl2" style="--r:38deg"><use href="#lf-ba"/></svg><svg class="lf tr2" style="--r:142deg"><use href="#lf-ba"/></svg></div>
+  <div class="tx-leaves l1" aria-hidden="true"><svg class="lf bl" style="--r:-26deg"><use href="#lf-ba"/></svg><svg class="lf br" style="--r:208deg"><use href="#lf-ba"/></svg><svg class="lf tl" style="--r:58deg"><use href="#lf-fr"/></svg><svg class="lf mr2" style="--r:196deg"><use href="#lf-fr"/></svg></div>
   <div class="wrap">
     <div class="tx-card" data-kk-item="maskot-tyranosaurus" data-kk-name="Chodící Tyranosaurus" data-kk-img="assets/maskoti/maskot-tyranosaurus-sm.webp">
       <div class="tx-copy">
@@ -1518,7 +1527,7 @@
   go(0);
 })();
 </script>
-<script src="assets/js/kosik.js?v=20261125b" defer></script>
+<script src="assets/js/kosik.js?v=20261211b" defer></script>
 <script src="assets/js/poptavka.js?v=20261125a" defer></script>
 
 <script>
@@ -1706,6 +1715,6 @@
   });
 })();
 </script>
-<script src="assets/js/fx.js?v=20261211a" defer></script>
+<script src="assets/js/fx.js?v=20261211b" defer></script>
 </body>
 </html>

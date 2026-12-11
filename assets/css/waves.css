@@ -16,7 +16,7 @@
   border-top:calc(var(--wv-h) / 2) solid transparent;border-bottom:calc(var(--wv-h) / 2) solid transparent}
 .wv-out>.wv-glow{top:calc(var(--wv-h) / -2);bottom:calc(var(--wv-h) / -2)}
 /* oranžové pozadí s bílým světlem, které pomalu krouží (služby na indexu, hero dinosaura) */
-.wv-glow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wv-glow{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .wv-glow i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
 .wv-glow i:nth-child(1){width:44vw;height:44vw;max-width:560px;max-height:560px;left:-8%;top:-30%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);animation:wvDrift1 26s ease-in-out infinite}
 .wv-glow i:nth-child(2){width:36vw;height:36vw;max-width:460px;max-height:460px;right:-6%;bottom:-36%;background:radial-gradient(circle,rgba(255,244,214,.6),rgba(255,244,214,0) 68%);animation:wvDrift2 22s ease-in-out infinite}

@@ -175,6 +175,15 @@
     + '.kk-inline .kk-th{width:46px;height:46px;border-radius:11px}'
     + '.kk-inline .kk-nm{font-size:.95rem}'
     + '@media (max-width:760px){.kk-mini{opacity:1}.kk-fab{right:14px;bottom:14px}}'
+    /* bily outline na vsech „Pridat do poptavky“ */
+    + '.kk-add,.kk-prod{box-shadow:0 0 0 2px rgba(255,255,255,.88),0 10px 22px rgba(74,46,134,.34)}'
+    + '.kk-add:hover,.kk-prod:hover{box-shadow:0 0 0 2px #fff,0 16px 30px rgba(74,46,134,.45)}'
+    /* sekce Poptavka: sekundarni tlacitko vedle hlavniho, odsazene a odlisene (mensi svetlejsi pilulka) */
+    + '.page-cta .kk-add{vertical-align:middle;margin:0 28px 0 0;min-height:54px;padding:0 26px;border-radius:60px;font-size:1rem;'
+    + 'background:linear-gradient(140deg,#8C6FD0,#5C40A0);box-shadow:0 0 0 2.5px #fff,0 10px 22px rgba(74,46,134,.3)}'
+    + '.page-cta .kk-add:hover{box-shadow:0 0 0 2.5px #fff,0 16px 30px rgba(74,46,134,.42)}'
+    + '.page-cta .kk-add+.btn{vertical-align:middle}'
+    + '@media (max-width:620px){.page-cta .kk-add{display:flex;margin:0 auto 22px}}'
     + '@media (prefers-reduced-motion:reduce){.kk-fab,.kk-panel,.kk-it,.kk-add,.kk-mini,.kk-go{transition:none;animation:none}}';
 
   var st = document.createElement('style');
