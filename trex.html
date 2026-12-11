@@ -1134,7 +1134,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/finale.css?v=20261211c">
 <link rel="stylesheet" href="assets/css/footer.css?v=20261025a">
-<link rel="stylesheet" href="assets/css/waves.css?v=20261211c">
+<link rel="stylesheet" href="assets/css/waves.css?v=20261211f">
 <style>
 /* ===== trex.html – „Jurský bestseller“: noční džungle, comic h1, stopy podle scrollu ===== */
 .trex-page{position:relative}
@@ -1190,11 +1190,11 @@
   background:radial-gradient(circle at 35% 30%,#6E4DB0,#2A1858);box-shadow:0 0 0 3px #FFD23F,0 0 18px rgba(255,210,63,.45);transition:transform .18s ease}
 .tx-roarbtn:hover{transform:scale(1.08) rotate(-6deg)}
 /* ROAR + BOOM: bílý outline a mírné dýchání (vlastnost scale → nepřebije hover transform) */
-.tx-roarbtn{box-shadow:0 0 0 3px #FFD23F,0 0 0 6px #fff,0 0 18px rgba(255,210,63,.45);animation:txBreath 2.8s ease-in-out infinite}
+.tx-roarbtn{box-shadow:0 0 0 3px #FFD23F,0 0 0 4.5px rgba(255,255,255,.7),0 0 18px rgba(255,210,63,.45);animation:txBreath 2.8s ease-in-out infinite}
 .tx-boom{clip-path:none;background:none;border:0;isolation:isolate;animation:txBreath 3.2s ease-in-out -.8s infinite;
-  filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)}
+  filter:drop-shadow(1.4px 0 0 rgba(255,255,255,.8)) drop-shadow(-1.4px 0 0 rgba(255,255,255,.8)) drop-shadow(0 1.4px 0 rgba(255,255,255,.8)) drop-shadow(0 -1.4px 0 rgba(255,255,255,.8))}
 .tx-boom::before,.tx-boom::after{content:"";position:absolute;z-index:-1;clip-path:polygon(50% 0,61% 22%,85% 8%,78% 34%,100% 42%,80% 58%,94% 84%,66% 74%,54% 100%,42% 76%,14% 92%,22% 62%,0 50%,22% 38%,10% 12%,38% 22%)}
-.tx-boom::before{inset:0;background:#1E2A44}
+.tx-boom::before{inset:-2px;background:#1E2A44}
 .tx-boom::after{inset:4px;background:#9BE15D}
 @keyframes txBreath{0%,100%{scale:1}50%{scale:1.06}}
 @media(prefers-reduced-motion:reduce){.tx-roarbtn,.tx-boom{animation:none}}
@@ -1714,6 +1714,6 @@
   });
 })();
 </script>
-<script src="assets/js/fx.js?v=20261211c" defer></script>
+<script src="assets/js/fx.js?v=20261211f" defer></script>
 </body>
 </html>

@@ -70,3 +70,6 @@ section.wave-sec.ws-photos{--ws-pt:60px;--ws-pb:60px;--ws-mt:0px;--ws-mb:40px}
 .ws-bg::after,.baleni.wv::after{bottom:0;height:120px;background:linear-gradient(0deg,rgba(22,12,58,.32),rgba(22,12,58,0))}
 .baleni.wv{position:relative}
 .ws-drop.wv-drop{filter:drop-shadow(0 20px 18px rgba(38,22,92,.22)) drop-shadow(0 5px 5px rgba(27,30,68,.12))}
+.baleni.wv.wv-out::before{top:calc(var(--wv-h) * -1.5);height:150px}.baleni.wv.wv-out::after{bottom:calc(var(--wv-h) * -1.5);height:170px}
+/* overflow:clip ořezával vnitřní vrstvy na vnitřní hraně (20 px pod hranou vlny) → rovná čára; tvar ořízne maska */
+.wv.wv-out{overflow:visible}
