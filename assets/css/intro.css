@@ -48,7 +48,8 @@ html.dino:not(.dino-free) .iballs{display:none!important}
 .dino-intro .dn-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
 .dino-intro .dn-brow{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .dino-intro .dn-m1,.dino-intro .dn-m2,.dino-intro .dn-cheek{transform-box:fill-box;transform-origin:50% 30%;transition:opacity .18s ease,transform .3s cubic-bezier(.3,1.6,.5,1)}
-.dino-intro .dn-m2{opacity:0;transform:scale(.5)}
+.dino-intro .dn-m1,.dino-intro .dn-m2{transform-box:view-box;transform-origin:300px 248px}
+.dino-intro .dn-m2{opacity:0;transform:rotate(-12deg)}
 .dino-intro .dn-cheek{opacity:0}
 /* rozhlédne se: vlevo, vpravo, mrkne */
 .dino-intro.look .dn-hs{animation:dnLook .9s ease-in-out}
@@ -64,7 +65,7 @@ html.dino:not(.dino-free) .iballs{display:none!important}
 .dino-intro.taps .dn-as{animation:dnTap .2s ease-in-out 3}
 @keyframes dnTap{0%,100%{transform:rotate(-4deg)}45%{transform:translate(-1%,-2%) rotate(-9deg) scale(1.14)}60%{transform:translate(-1%,-1.8%) rotate(-9deg) scale(1.1)}}
 /* úsměv + mrknutí */
-.dino-intro.smile .dn-m1{opacity:0;transform:scale(.4)}
+.dino-intro.smile .dn-m1{opacity:0;transform:rotate(10deg)}
 .dino-intro.smile .dn-m2{opacity:1;transform:none}
 .dino-intro.smile .dn-cheek{opacity:.75}
 .dino-intro.smile .dn-hw{transform:rotate(5deg)}
@@ -131,6 +132,13 @@ html.dino:not(.dino-free) .iballs{display:none!important}
 @keyframes diRoar{to{opacity:1;transform:scale(1) rotate(12deg)}}
 @keyframes diWiggle{from{opacity:1;transform:scale(1) rotate(12deg)}to{opacity:1;transform:scale(1.08) rotate(4deg)}}
 /* odchod: balónky letí nahoru, karta s pozadím se zvedne a zmizí */
+/* hover nad kartou: karta zůstane, zvedne se a zesílí záři (scale/translate = samostatné vlastnosti, nepřebijí diPop) */
+html.dino .dino-intro.hold{animation:none}
+.dino-intro .di-card{transition:scale .3s cubic-bezier(.3,1.5,.5,1),translate .3s cubic-bezier(.3,1.5,.5,1)}
+.dino-intro.reveal .di-card:hover,.dino-intro.reveal .di-card:focus-visible{scale:1.06;translate:0 -8px}
+.dino-intro.reveal .di-card:hover::after{animation-duration:.55s}
+.dino-intro.reveal .di-card:hover .di-cgo{background:#FFD23F}
+@media(prefers-reduced-motion:reduce){.dino-intro .di-card{transition:none}}
 .dino-intro.out .di-reveal{opacity:0;transform:translateY(-70px);transition:opacity .7s ease .35s,transform 1s cubic-bezier(.5,0,.7,1) .2s}
 
 /* ---------- balónky ---------- */

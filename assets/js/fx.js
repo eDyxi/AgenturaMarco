@@ -1,4 +1,4 @@
-/* AGENTURA MARCO – fx.js (sdílené pro všechny stránky): smooth scroll, reveal, gumové kuličky za kurzorem, úvodní scénka s dinem, pin služeb */
+/* AGENTURA MARCO – fx.js (sdílené pro všechny stránky): smooth scroll, reveal, balónkový kurzor, úvodní scénka s dinem, pin služeb */
 (function () {
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -142,9 +142,16 @@
       phase = 4; cls("shatter");
       at(80, function () { cls("reveal"); card.tabIndex = 0; });
       at(1500, function () { shards.innerHTML = ""; });
-      at(1580, function () {                      /* karta ~1,5 s → balónky (už vložené) odhalí stránku */
-        phase = 5; cls("out"); at(1500, finish); cleanup(2300);
-      });
+      /* karta ~2,6 s → balónky odhalí stránku; dokud je nad kartou myš (nebo fokus), čeká – zákazník má čas kliknout */
+      var leave = function () { if (phase === 4) at(700, out); };
+      function out() {
+        if (phase !== 4) return;
+        if (card.matches(":hover") || card.matches(":focus-visible")) { cls("hold"); return; }
+        phase = 5; card.removeEventListener("pointerleave", leave); card.removeEventListener("blur", leave);
+        cls("out"); at(1500, finish); cleanup(2300);
+      }
+      card.addEventListener("pointerleave", leave); card.addEventListener("blur", leave);
+      at(2600, out);
     }
     function balloons() {
       var m = M ? 9 : 14, bl = "";
@@ -214,49 +221,65 @@
     });
   }
 
-  /* ---------- kurzor: „gumové“ balónkové kuličky (goo blob, inspirace React Bits Blob Cursor) + jiskry při kliku (Click Spark) ---------- */
+  /* ---------- kurzor = balónkové kuličky místo systémové šipky. Hlavní kulička sedí přesně na hrotu (pozice se zapíše hned
+     v pointermove, bez lerpu), ocásek dobíhá pružinou. Bez SVG goo filtru přes celou obrazovku (ten dělal zpoždění).
+     Klik = jiskry. Jen myš (hover:hover + pointer:fine), bez reduced-motion. ---------- */
   function trail() {
     if (RM || !FINE) return;
-    var root = document.createElement("div"); root.setAttribute("aria-hidden", "true");
-    root.style.cssText = "position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden";
-    root.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="amGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>' +
-      '<feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>' +
-      '<div class="am-goo" style="position:absolute;inset:0;filter:url(#amGoo);opacity:0;transition:opacity .25s"></div>';
+    var root = document.createElement("div"); root.setAttribute("aria-hidden", "true"); root.className = "am-cur";
+    root.style.cssText = "position:fixed;inset:0;z-index:2147483600;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s";
     document.body.appendChild(root);
-    var goo = root.lastChild, B = [], cfg = [[26, "#FFD23F", .42], [19, "#60BEFF", .24], [13, "#9B7BE0", .15], [8, "#FF8FB8", .1]];
-    cfg.forEach(function (c) { var d = document.createElement("i");
+    var css = document.createElement("style");
+    css.textContent = "html.am-nocur,html.am-nocur *{cursor:none!important}html.am-nocur input:not([type=checkbox]):not([type=radio]):not([type=range]),html.am-nocur textarea,html.am-nocur select,html.am-nocur iframe{cursor:auto!important}";
+    document.head.appendChild(css);
+    var cfg = [[22, "#FFD23F"], [16, "#60BEFF"], [12, "#9B7BE0"], [8, "#FF8FB8"]];
+    var B = cfg.map(function (c, i) { var d = document.createElement("i");
       d.style.cssText = "position:absolute;left:0;top:0;width:" + c[0] + "px;height:" + c[0] + "px;margin:" + (-c[0] / 2) + "px 0 0 " + (-c[0] / 2) + "px;border-radius:50%;will-change:transform;" +
-        "background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 12%,transparent 34%)," + c[1] + ";box-shadow:inset -3px -4px 6px rgba(0,0,0,.18)";
-      goo.appendChild(d); B.push({ el: d, x: -99, y: -99, k: c[2], s: 1 }); });
-    var cv = document.createElement("canvas"); cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; root.appendChild(cv);
+        "background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 12%,transparent 34%)," + c[1] + ";box-shadow:inset -3px -4px 6px rgba(0,0,0,.18)" + (i ? "" : ",0 0 0 2px #1E2A44");
+      return { el: d, x: -99, y: -99, s: 1 }; });
+    for (var k = B.length - 1; k >= 0; k--) root.appendChild(B[k].el);   /* hlavní kulička nahoře (poslední v DOM) */
+    var dot = document.createElement("b");         /* přesný hrot: navy tečka uprostřed hlavní kuličky */
+    dot.style.cssText = "position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#1E2A44;will-change:transform";
+    root.appendChild(dot);
+    var cv = document.createElement("canvas"); cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; root.insertBefore(cv, root.firstChild);
     var g = cv.getContext("2d"), dpr = 1, W = 0, H = 0, S = [], mx = -99, my = -99, raf = 0, on = false, grow = 0, gT = 0;
     var COL = ["#FFD23F", "#60BEFF", "#9B7BE0", "#43C463", "#FF8FB8"];
     function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
     function kick() { if (!raf) raf = requestAnimationFrame(step); }
-    var HOT = "a,button,[data-pm],[role=button],label,summary,.tile,.best";
+    function head() {
+      var b = B[0], sc = b.s * (1 + grow * .6);
+      b.el.style.transform = "translate3d(" + mx + "px," + my + "px,0) scale(" + sc.toFixed(3) + ")";
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+    }
+    var HOT = "a,button,[data-pm],[role=button],label,summary,.tile,.best,.di-card";
+    function show(v) { if (on === v) return; on = v; root.style.opacity = v ? "1" : "0"; document.documentElement.classList.toggle("am-nocur", v); }
     addEventListener("pointermove", function (e) {
-      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (e.pointerType && e.pointerType !== "mouse") { show(false); return; }
       mx = e.clientX; my = e.clientY;
-      if (!on) { on = true; goo.style.opacity = "1"; B.forEach(function (b) { b.x = mx; b.y = my; }); }
-      gT = e.target.closest && e.target.closest(HOT) ? 1 : 0; kick();
+      if (!on) { B.forEach(function (b) { b.x = mx; b.y = my; }); show(true); }
+      gT = e.target.closest && e.target.closest(HOT) ? 1 : 0;
+      head(); kick();
     }, { passive: true });
-    document.addEventListener("mouseleave", function () { on = false; goo.style.opacity = "0"; });
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget) show(false); });
+    addEventListener("blur", function () { show(false); });
     addEventListener("pointerdown", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       for (var i = 0; i < 10; i++) S.push({ x: e.clientX, y: e.clientY, a: i / 10 * Math.PI * 2 + .3, t: 0, c: COL[i % COL.length] });
-      B[0].s = .7; kick();
+      B[0].s = .72; kick();
     }, { passive: true });
     function step() {
       raf = 0; var moving = false;
-      grow += (gT - grow) * .18;
-      B.forEach(function (b, i) {
-        var tx = i ? B[i - 1].x : mx, ty = i ? B[i - 1].y : my, k = i ? .38 : b.k;
-        b.x += (tx - b.x) * k; b.y += (ty - b.y) * k; b.s += (1 - b.s) * .2;
-        if (Math.abs(tx - b.x) > .15 || Math.abs(ty - b.y) > .15 || Math.abs(1 - b.s) > .01) moving = true;
-        var sc = b.s * (i ? 1 : 1 + grow * .7);
-        b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
-      });
+      grow += (gT - grow) * .25;
+      B[0].x = mx; B[0].y = my; B[0].s += (1 - B[0].s) * .25;
+      if (Math.abs(1 - B[0].s) > .01 || Math.abs(gT - grow) > .01) moving = true;
+      head();
+      for (var i = 1; i < B.length; i++) {
+        var b = B[i], p = B[i - 1];
+        b.x += (p.x - b.x) * .55; b.y += (p.y - b.y) * .55;
+        if (Math.abs(p.x - b.x) > .2 || Math.abs(p.y - b.y) > .2) moving = true;
+        b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0)";
+      }
       g.clearRect(0, 0, W, H);
       S = S.filter(function (s) { return (s.t += 1 / 26) < 1; });
       S.forEach(function (s) {
@@ -265,7 +288,7 @@
         g.moveTo(s.x + Math.cos(s.a) * r0, s.y + Math.sin(s.a) * r0); g.lineTo(s.x + Math.cos(s.a) * r1, s.y + Math.sin(s.a) * r1); g.stroke();
       });
       g.globalAlpha = 1;
-      if (moving || S.length || Math.abs(gT - grow) > .01) raf = requestAnimationFrame(step);
+      if (moving || S.length) raf = requestAnimationFrame(step);
     }
     document.addEventListener("visibilitychange", function () { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } });
   }
@@ -309,7 +332,8 @@
       card.addEventListener("pointerleave", function () { hov[i] = 0; q(); }); });
     addEventListener("scroll", q, { passive: true }); addEventListener("resize", q); q();
   }
-  function start() { smooth(); heads(); trail(); if (document.body.getAttribute("data-fx") === "scroll") return; reveal(); services(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { dino(start); });
-  else dino(start);
+  function start() { smooth(); heads(); if (document.body.getAttribute("data-fx") === "scroll") return; reveal(); services(); }
+  function boot() { trail(); dino(start); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
