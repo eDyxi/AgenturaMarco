@@ -293,7 +293,7 @@
   .best:hover .bico{animation:none;transform:translateY(-16px) scale(1.13) rotate(-3deg);
     filter:drop-shadow(0 12px 18px rgba(43,30,82,.28)) drop-shadow(0 0 14px rgba(139,92,214,.55))}
   @media (prefers-reduced-motion:reduce){.best .bico{animation:none;transition:none}.best:hover .bico{transform:none}}
-  .best .badge{position:absolute;top:12px;right:12px;z-index:3;background:var(--gold);color:var(--navy);font-family:'Baloo 2';font-weight:900;font-size:1.02rem;letter-spacing:.07em;padding:9px 20px;border-radius:30px;border:2px solid rgba(255,255,255,.85);transform:rotate(6deg);text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:0 0 16px rgba(245,179,36,.45),0 6px 16px rgba(43,30,82,.3)}
+  .best .badge{position:absolute;top:12px;right:12px;z-index:3;background:var(--gold);color:var(--navy);font-family:'Baloo 2';font-weight:900;font-size:.82rem;letter-spacing:.08em;padding:7px 16px;border-radius:30px;border:2px solid rgba(255,255,255,.85);transform:rotate(4deg);text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:0 0 16px rgba(245,179,36,.45),0 6px 16px rgba(43,30,82,.3)}
   .best .body{position:relative;z-index:2;padding:40px 22px 26px;background:transparent;display:flex;flex-direction:column;flex:1}
   .best h3{font-size:clamp(1.38rem,2.35vw,1.68rem);font-weight:900;letter-spacing:-.012em;line-height:1.2;color:var(--navy);text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 10px rgba(139,92,214,.18),0 1px 3px rgba(43,30,82,.22);margin-bottom:8px}
   .best p{font-size:1rem;color:#31507C;font-weight:700;flex:1;line-height:1.65}
@@ -937,7 +937,7 @@
       <a class="best" href="trex">
         <span class="sheen" aria-hidden="true"></span>
         <div class="top">
-          <span class="badge" style="background:#3f66c4;color:#fff">NOVINKA</span>
+          <span class="badge">NOVINKA</span>
           <span class="bico bico--trex" role="img" aria-label="Chodící Tyranosaurus"><img class="bt-body" src="assets/maskoti/trex-body.webp" width="700" height="900" loading="lazy" decoding="async" alt=""><img class="bt-head" data-headscroll src="assets/maskoti/trex-head.webp" width="700" height="900" loading="lazy" decoding="async" alt=""></span>
         </div>
         <div class="body">
@@ -949,7 +949,7 @@
       <a class="best" href="avengers">
         <span class="sheen" aria-hidden="true"></span>
         <div class="top">
-          <span class="badge" style="background:#6B4FA0;color:#fff">JEDINÍ V ČR</span>
+          <span class="badge t-plus">JEDINÍ V ČR</span>
           <img class="bico" src="assets/icons/hulk.webp" width="360" height="360" loading="lazy" decoding="async" alt="Superhrdinská show na dětskou oslavu">
         </div>
         <div class="body">
@@ -1273,5 +1273,7 @@
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/fx.js?v=20261212d" defer></script>
+<script>/* balíčky START/PLUS/MAX: klik kamkoliv na kartu = podstránka balíčku */
+document.querySelectorAll(".pkg-grid .pkg").forEach(function(c){var a=c.querySelector("a.btn[href]");if(!a)return;c.style.cursor="pointer";c.addEventListener("click",function(e){if(e.target.closest("a,button"))return;if(e.ctrlKey||e.metaKey){window.open(a.href,"_blank");return}location.href=a.href})});</script>
 </body>
 </html>
