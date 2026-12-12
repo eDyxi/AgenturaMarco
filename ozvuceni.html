@@ -1163,7 +1163,10 @@
   @media(max-width:900px){.navdrop-menu{display:none}}
   /* balíčky DJ: menší skleněné karty v iOS stylu (ŤukniTo glass + neon rám karet hradu), ikona, velká cena, 3–4 body; klik = sdílený 3D modal s galerií */
   .djc-row{gap:18px}
-  @media(min-width:1000px){.bsell-block .djc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative;left:50%;width:min(1480px,calc(100vw - 64px));translate:-50% 0}}
+  @media(min-width:1200px){.bsell-block .djc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative;left:50%;width:min(1480px,calc(100vw - 96px));translate:-50% 0}}
+  @media(min-width:1000px) and (max-width:1199px){.bsell-block .djc-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+    .bsell-block .djc{grid-column:span 2}.bsell-block .djc.p4{grid-column:2/span 2}.bsell-block .djc.p5{grid-column:4/span 2}}
+  .djc .pbadge{white-space:nowrap;font-size:.68rem;padding:6px 12px;letter-spacing:.05em}
   @media(min-width:701px) and (max-width:999px){.bsell-block .djc-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
     .bsell-block .djc{grid-column:span 2}.bsell-block .djc.p4{grid-column:2/span 2}.bsell-block .djc.p5{grid-column:4/span 2}}
   .djc.p2{order:-2}.djc.p3{order:-1}
@@ -1518,7 +1521,7 @@
 })();
 </script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/fx.js?v=20261212b" defer></script>
+<script src="assets/js/fx.js?v=20261212c" defer></script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;document.querySelectorAll('.djc').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*12).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');});c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});})();</script>
 </body>
 </html>
